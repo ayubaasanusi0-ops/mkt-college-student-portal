@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
+.box{background:#1e293b;padding:30px;border-radius:16px;width:100%;max-width:380px;text-align:center}
+input{width:100%;padding:14px;margin:15px 0;border-radius:10px;border:none;box-sizing:border-box;font-size:16px;text-transform:uppercase}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-size:16px;font-weight:bold}
+#msg{margin-top:15px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Student Portal</h2>
+<p>Shigar da matric number dinka</p>
+<input id="matric" placeholder="NCS/26/0437">
+<button onclick="login()">Login</button>
+<div id="msg"></div>
+</div>
+
+<script>
+const supabaseUrl = 'https://baaajsxedhbvimgyrhjf.supabase.co';
+const supabaseKey = 'sb_publishable_g4YEFud-CTPx2_-2sBgZyA_03WRecdD';
+const db = supabase.createClient(supabaseUrl, supabaseKey);
+
+async function login() {
+  const matric = document.getElementById('matric').value.trim().toUpperCase();
+  const msg = document.getElementById('msg');
+
+  if (!matric) {
+    msg.textContent = 'Da farko shigar da matric number.';
+    return;
+  }
+
+  msg.textContent = 'Ana dubawa...';
+
+  const { data, error } = await db
+    .from('students')
+    .select('*')
+    .eq('matric_number', matric)
+    .single();
+
+  if (error || !data) {
+    msg.textContent = 'Ba a samu wannan matric number ba.';
+    return;
+  }
+
+  localStorage.setItem('student', JSON.stringify(data));
+
+  msg.innerHTML =
+    'Barka da zuwa, <b>' + data.full_name + '</b><br>' +
+    data.department + ' - Level ' + data.level;
+}
+</script>
+</body>
+</html>
