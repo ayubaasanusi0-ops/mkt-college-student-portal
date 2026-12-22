@@ -1,230 +1,64 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MKT College Student Portal</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #172033;
-}
-
-header {
-  background: #123c69;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.logo {
-  font-size: 35px;
-}
-
-header h1 {
-  font-size: 23px;
-  margin: 10px 0;
-}
-
-nav {
-  background: #092b4c;
-  padding: 14px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-}
-
-.hero {
-  background: white;
-  text-align: center;
-  padding: 35px 15px;
-}
-
-.hero h2 {
-  color: #123c69;
-  font-size: 26px;
-}
-
-.container {
-  max-width: 950px;
-  margin: auto;
-  padding: 20px;
-}
-
-.section-title {
-  text-align: center;
-  color: #123c69;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
-}
-
-.card {
-  background: white;
-  padding: 24px 15px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #0001;
-}
-
-.card .icon {
-  font-size: 35px;
-}
-
-.card h3 {
-  color: #123c69;
-}
-
-button {
-  background: #123c69;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #1d5b91;
-}
-
-.notice {
-  background: #dceafe;
-  padding: 20px;
-  border-radius: 10px;
-  margin-top: 25px;
-}
-
-footer {
-  background: #092b4c;
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 30px;
-}
-
-@media(max-width: 500px) {
-  nav a {
-    display: inline-block;
-    margin: 7px;
-  }
-}
+body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:20px}
+h1{color:#0b3c6e;text-align:center}
+p.sub{text-align:center;color:#555}
+input{width:100%;max-width:500px;display:block;margin:20px auto;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.card{background:white;max-width:500px;margin:12px auto;padding:16px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.card h3{margin:0 0 6px;color:#0b3c6e}
+.card p{margin:3px 0;color:#333}
+#msg{text-align:center;color:#555}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">🎓</div>
-  <h1>MKT COLLEGE OF SAKABA</h1>
-  <p>OFFICIAL STUDENT PORTAL</p>
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#services">Services</a>
-  <a href="#notice">Notice</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<section class="hero" id="home">
-  <h2>Welcome Students</h2>
-  <p>Welcome to MKT College of Sakaba Student Portal.</p>
-  <p>Your academic information in one place.</p>
-</section>
-
-<div class="container">
-
-  <h2 class="section-title" id="services">
-    STUDENT SERVICES
-  </h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="icon">👨‍🎓</div>
-      <h3>Student Login</h3>
-      <p>Access your student account.</p>
-      <button onclick="comingSoon('Student Login')">Open</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">📝</div>
-      <h3>Course Registration</h3>
-      <p>Manage your courses.</p>
-      <button onclick="comingSoon('Course Registration')">Open</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">📊</div>
-      <h3>Check Results</h3>
-      <p>View academic results.</p>
-      <button onclick="comingSoon('Check Results')">Open</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">💳</div>
-      <h3>School Fees</h3>
-      <p>View school fee information.</p>
-      <button onclick="comingSoon('School Fees')">Open</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">👤</div>
-      <h3>My Profile</h3>
-      <p>View your student profile.</p>
-      <button onclick="comingSoon('My Profile')">Open</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">📢</div>
-      <h3>Announcements</h3>
-      <p>Read college announcements.</p>
-      <button onclick="comingSoon('Announcements')">Open</button>
-    </div>
-
-  </div>
-
-  <div class="notice" id="notice">
-    <h2>📢 Notice Board</h2>
-    <p>Welcome to MKT College of Sakaba Student Portal.</p>
-    <p>Official announcements will appear here.</p>
-  </div>
-
-  <div class="card" id="contact" style="margin-top:25px">
-    <h2>Contact Us</h2>
-    <p>MKT College of Sakaba</p>
-    <p>Student Portal</p>
-  </div>
-
-</div>
-
-<footer>
-  <p>© 2026 MKT College of Sakaba</p>
-  <p>Official Student Portal</p>
-</footer>
-
+<h1>MKT College Student Portal</h1>
+<p class="sub">Student Directory</p>
+<input id="search" type="text" placeholder="Search by name or matric number...">
+<div id="msg">Loading students...</div>
+<div id="list"></div>
 <script>
-function comingSoon(service) {
-  alert(service + " is not yet connected. Please check back later.");
+const supabaseClient = supabase.createClient(
+  "https://baaajsxedhbvimgyrhjf.supabase.co",
+  "sb_publishable_g4YEFud-CTPx2_-2sBgZyA_03WRecdD"
+);
+let students = [];
+async function loadStudents(){
+  const { data, error } = await supabaseClient
+    .from("students")
+    .select("full_name, matric_number, department, level")
+    .order("id", { ascending: true });
+  if(error){
+    document.getElementById("msg").textContent = "Error: " + error.message;
+    return;
+  }
+  students = data;
+  showStudents(students);
 }
+function showStudents(rows){
+  document.getElementById("msg").textContent =
+    rows.length + " student(s) found";
+  document.getElementById("list").innerHTML = rows.map(s => `
+    <div class="card">
+      <h3>${s.full_name}</h3>
+      <p><b>Matric Number:</b> ${s.matric_number}</p>
+      <p><b>Department:</b> ${s.department}</p>
+      <p><b>Level:</b> ${s.level}</p>
+    </div>`).join("");
+}
+document.getElementById("search").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  showStudents(students.filter(s =>
+    s.full_name.toLowerCase().includes(q) ||
+    s.matric_number.toLowerCase().includes(q)
+  ));
+});
+loadStudents();
 </script>
-
 </body>
 </html>
